@@ -11,7 +11,7 @@ export default function WideScreenMenu() {
       <Image src={logoIcon} width={156} height={40} alt="logoIcon" />
       </Link>
 
-      <ul className="relative flex items-center gap-4 text-white">
+      <ul className="relative flex items-center gap-4 lg:gap-8 text-white">
         {links.map((link) => (
           <li key={link.href}>
             <Link

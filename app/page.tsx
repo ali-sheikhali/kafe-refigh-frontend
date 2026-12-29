@@ -1,8 +1,9 @@
+import HeroHeader from "@/features/heroHeader/HeroHeader";
 
 export default function Home() {
     return(
-      <div className="text-primary font-bold text-4xl">
-        
+      <div className="">
+        <HeroHeader />
       </div>
     )
 }
