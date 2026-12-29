@@ -2,8 +2,8 @@
 
 :root {
   --primary: #003399;
-  --secondary: #D3A16C;
-  --third: #1F4E79;
+  --secondary: #d3a16c;
+  --third: #1f4e79;
 }
 
 @theme inline {
@@ -11,4 +11,5 @@
   --color-secondary: var(--secondary);
   --color-third: var(--third);
   --font-sans: var(--font-iranyekan), sans-serif;
+  --breakpoint-md: 48rem;
 }
