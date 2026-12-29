@@ -1,8 +1,8 @@
 
 export default function Home() {
     return(
-      <div>
-        hello world
+      <div className="text-primary font-bold text-4xl">
+        کافه رفیق
       </div>
     )
 }
