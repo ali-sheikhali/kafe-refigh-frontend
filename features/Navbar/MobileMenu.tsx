@@ -32,7 +32,7 @@ export default function MobileMenu() {
       </button>
 
       <Link href="/">
-      <Image src={logoIcon} width={136} height={40} alt="logo" />
+      <Image src={logoIcon} width={96} height={20} alt="logo" />
       </Link>
 
       <Image src={cartIcon} width={24} height={24} alt="cartIcon" />
