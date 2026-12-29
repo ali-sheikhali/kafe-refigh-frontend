@@ -23,7 +23,7 @@ export default function WideScreenMenu() {
           </li>
         ))}
       </ul>
-      <Image src={cartIcon} width={16} height={16} alt="cartIcon" />
+      <Image src={cartIcon} width={28} height={28} alt="cartIcon" />
     </div>
   );
 }

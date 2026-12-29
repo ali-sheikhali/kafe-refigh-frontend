@@ -4,7 +4,7 @@ import frontLayout from "@/public/image/back-refigh.png"
 
 export default function HeroHeader() {
   return (
-    <section className="relative w-full h-64 md:h-143.75">
+    <section className="relative w-full h-72 md:h-160">
       <Image
         src={heroHeaderImage}
         alt="کافه رفیق"
