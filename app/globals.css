@@ -1,2 +1,13 @@
 @import "tailwindcss";
 
+:root {
+  --primary: #003399;
+  --secondary: #D3A16C;
+  --third: #1F4E79;
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-third: var(--third);
+}
