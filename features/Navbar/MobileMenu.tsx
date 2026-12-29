@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import hamburgerIcon from "@/public/image/icons/menu.svg";
 import logoIcon from "@/public/image/logo/Logo-.refigh 2.png";
-import cartIcon from "@/public/image/icons/bag-2.png";
+import cartIcon from "@/public/image/icons/bag.png";
 import SideBar from "./SideBar";
 
 
