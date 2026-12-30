@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import NavBar from "@/components/layout/Navbar";
+import ToastProvider from "@/components/ToastProvider";
 
 const iranyekan = localFont({
   src: [
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         <NavBar />
         {children}
+        <ToastProvider />
         </body>
     </html>
   );
