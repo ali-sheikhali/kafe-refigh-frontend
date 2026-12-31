@@ -6,7 +6,7 @@ type Props = {
 
 export default function CategoriesContent({ categories }: Props) {
   return (
-    <section className="w-11/12 mx-auto my-8">
+    <section className="w-11/12 mx-auto py-8 border-b border-secondary">
 
       <ul className="flex gap-3 overflow-x-auto pb-2
        snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-x-visible md:pb-0 md:snap-none">
