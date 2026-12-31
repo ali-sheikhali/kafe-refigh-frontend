@@ -11,7 +11,7 @@ type Props = {
 
 export default function ProductsCard({ product }: Props) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const [count, setCount] = useState(1);
+  const [count, setCount] = useState(0);
 
   const imageSrc =
     product.image_url && product.image_url !== failedSrc
@@ -54,8 +54,8 @@ export default function ProductsCard({ product }: Props) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setCount((prev) => Math.max(1, prev - 1))}
-              disabled={count <= 1}
+              onClick={() => setCount((prev) => Math.max(0, prev - 1))}
+              disabled={count <= 0}
               aria-label="کاهش تعداد"
               className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1.5
                text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary cursor-pointer"
