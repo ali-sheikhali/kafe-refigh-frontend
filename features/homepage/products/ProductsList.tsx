@@ -4,11 +4,12 @@ import { Product } from "./types";
 type Props = {
   products: Product[];
   title?: string;
+  id?: string;
 };
 
-export default function ProductsList({ products, title }: Props) {
+export default function ProductsList({ products, title, id }: Props) {
   return (
-    <section className="w-11/12 mx-auto my-8">
+    <section id={id} className="w-11/12 mx-auto my-8 scroll-mt-4">
       {title && (
         <h2 className="mb-4 text-xl font-bold text-primary ">{title}</h2>
       )}

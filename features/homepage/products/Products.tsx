@@ -34,6 +34,7 @@ export default async function Products() {
       {groups.map((group) => (
         <ProductsList
           key={group.category.id}
+          id={`category-${group.category.id}`}
           title={group.category.category_name}
           products={group.products}
         />

@@ -12,10 +12,13 @@ export default function CategoriesContent({ categories }: Props) {
        snap-x snap-mandatory scrollbar-none [&::-webkit-scrollbar]:hidden md:flex-wrap md:overflow-x-visible md:pb-0 md:snap-none">
         {categories.map((category) => (
           <li key={category.id} className="shrink-0 snap-start">
-            <div className="whitespace-nowrap rounded-full border border-primary/35 bg-primary/15 cursor-pointer
-             px-5 py-2.5 text-sm font-medium text-primary shadow-sm transition-colors hover:bg-primary hover:text-white md:text-base">
+            <a
+              href={`#category-${category.id}`}
+              className="inline-block whitespace-nowrap rounded-full border border-primary/35 bg-primary/15 cursor-pointer
+             px-5 py-2.5 text-sm font-medium text-primary shadow-sm transition-colors hover:bg-primary hover:text-white md:text-base"
+            >
               {category.category_name}
-            </div>
+            </a>
           </li>
         ))}
       </ul>
