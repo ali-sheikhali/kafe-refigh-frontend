@@ -14,7 +14,7 @@ export default function ProductsList({ products, title, id }: Props) {
         <h2 className="mb-4 text-xl font-bold text-primary ">{title}</h2>
       )}
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">
         {products.map((product) => (
           <li key={product.id}>
             <ProductsCard product={product} />

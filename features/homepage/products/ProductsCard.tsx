@@ -11,6 +11,7 @@ type Props = {
 
 export default function ProductsCard({ product }: Props) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
+  const [count, setCount] = useState(1);
 
   const imageSrc =
     product.image_url && product.image_url !== failedSrc
@@ -19,6 +20,8 @@ export default function ProductsCard({ product }: Props) {
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-sm">
+
+      {/* ------------------------------ product image -----------------------------  */}
       <div className="relative h-44 w-full bg-primary/5">
         <Image
           src={imageSrc}
@@ -43,14 +46,35 @@ export default function ProductsCard({ product }: Props) {
             {product.product_description}
           </p>
         )}
-
+            {/* ------------------------------ product desc -----------------------------  */}
         <div className="mt-auto flex items-center justify-between pt-2">
           <span className="font-bold text-secondary">
             {product.price.toLocaleString("fa-IR")} تومان
           </span>
-          <span className="text-xs text-gray-500">
-            موجودی: {product.quantity.toLocaleString("fa-IR")}
-          </span>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setCount((prev) => Math.max(1, prev - 1))}
+              disabled={count <= 1}
+              aria-label="کاهش تعداد"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1.5
+               text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary cursor-pointer"
+            >
+              −
+            </button>
+            <span className="min-w-5 text-center text-sm font-medium text-primary">
+              {count.toLocaleString("fa-IR")}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCount((prev) => prev + 1)}
+              aria-label="افزایش تعداد"
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1
+               text-primary transition-colors hover:bg-primary hover:text-white cursor-pointer"
+            >
+              +
+            </button>
+          </div>
         </div>
       </div>
     </article>
