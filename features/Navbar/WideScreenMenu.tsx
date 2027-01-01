@@ -6,9 +6,9 @@ import cartIcon from "@/public/image/icons/bag-2.svg";
 
 export default function WideScreenMenu() {
   return (
-    <div className="flex justify-between">
+    <div className="flex items-center justify-between">
       <Link href="/">
-      <Image src={logoIcon} width={156} height={40} alt="logoIcon" />
+        <Image src={logoIcon} width={156} height={40} alt="logoIcon" />
       </Link>
 
       <ul className="relative flex items-center gap-4 lg:gap-8 text-white">
@@ -23,9 +23,9 @@ export default function WideScreenMenu() {
           </li>
         ))}
       </ul>
-      <Link href="/cart">
-      <Image src={cartIcon} width={28} height={28} alt="cartIcon" />
-      </Link>
+        <Link href="/cart">
+          <Image src={cartIcon} width={28} height={28} alt="cartIcon" />
+        </Link>
     </div>
   );
 }

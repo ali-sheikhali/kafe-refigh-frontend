@@ -16,11 +16,13 @@ export default function ProductsCard({ product }: Props) {
   const increment = useCartStore((state) => state.increment);
   const decrement = useCartStore((state) => state.decrement);
 
+  /* --------------- check image is true or replace place holder -------------- */
   const imageSrc =
     product.image_url && product.image_url !== failedSrc
       ? product.image_url
       : placeholderImage;
 
+  /* ---------------------- check quantity and max count ---------------------- */
   const isOutOfStock = product.quantity <= 0;
   const isMaxReached = count >= product.quantity;
 

@@ -1,3 +1,6 @@
+import { ApiError } from "./api/ApiError";
+import { getApiErrorMessage } from "./api/errorMessages";
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL;
 
 export async function apiRequest<T>(
@@ -13,22 +16,11 @@ export async function apiRequest<T>(
   });
 
   if (!response.ok) {
-    let message = `API Error: ${response.status}`;
-    try {
-      const body: unknown = await response.json();
-      if (
-        typeof body === "object" &&
-        body !== null &&
-        "detail" in body &&
-        typeof body.detail === "string"
-      ) {
-        message = body.detail;
-      }
-    } catch {
-      // Response body is not JSON; keep the status-based message.
-    }
-    throw new Error(message);
-  }
+  throw new ApiError(
+    getApiErrorMessage(response.status),
+    response.status
+  );
+}
 
   return response.json();
 }
