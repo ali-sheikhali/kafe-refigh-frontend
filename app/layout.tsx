@@ -46,10 +46,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col font-sans">
         <NavBar />
-        {children}
+        <div className="flex-1">{children}</div>
         <Footer />
         <ToastProvider />
-        </body>
+      </body>
     </html>
   );
 }

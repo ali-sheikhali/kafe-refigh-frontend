@@ -35,7 +35,9 @@ export default function MobileMenu() {
       <Image src={logoIcon} width={96} height={20} alt="logo" />
       </Link>
 
+      <Link href="/cart">
       <Image src={cartIcon} width={24} height={24} alt="cartIcon" />
+      </Link>
 
       {/* ------------------------------ open side bar ----------------------------- */}
       <SideBar isOpen={isOpen} onClose={() => setIsOpen(false)} />
