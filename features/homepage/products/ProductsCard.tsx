@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import placeholderImage from "@/public/image/placeHolder.png";
+import { useCartStore } from "@/store/cartStore";
 import { Product } from "./types";
 
 type Props = {
@@ -11,7 +12,9 @@ type Props = {
 
 export default function ProductsCard({ product }: Props) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
-  const [count, setCount] = useState(0);
+  const count = useCartStore((state) => state.items[product.id] ?? 0);
+  const increment = useCartStore((state) => state.increment);
+  const decrement = useCartStore((state) => state.decrement);
 
   const imageSrc =
     product.image_url && product.image_url !== failedSrc
@@ -54,7 +57,7 @@ export default function ProductsCard({ product }: Props) {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setCount((prev) => Math.max(0, prev - 1))}
+              onClick={() => decrement(product.id)}
               disabled={count <= 0}
               aria-label="کاهش تعداد"
               className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1.5
@@ -67,7 +70,7 @@ export default function ProductsCard({ product }: Props) {
             </span>
             <button
               type="button"
-              onClick={() => setCount((prev) => prev + 1)}
+              onClick={() => increment(product.id)}
               aria-label="افزایش تعداد"
               className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1
                text-primary transition-colors hover:bg-primary hover:text-white cursor-pointer"
