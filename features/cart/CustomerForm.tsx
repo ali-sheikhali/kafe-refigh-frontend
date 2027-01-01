@@ -1,6 +1,11 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { useCartStore } from "@/store/cartStore";
+import { createOrder } from "./createOrder";
+import OrderError from "./OrderError";
 
 export type CustomerInfo = {
   customer_name: string;
@@ -15,19 +20,53 @@ const initialForm: CustomerInfo = {
 };
 
 export default function CustomerForm() {
+  const router = useRouter();
   const [form, setForm] = useState<CustomerInfo>(initialForm);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorKey, setErrorKey] = useState(0);
+
+  const items = useCartStore((state) => state.items);
+  const clear = useCartStore((state) => state.clear);
 
   function handleChange(
-    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+    event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) {
     const { name, value } = event.target;
     setForm((prev) => ({ ...prev, [name]: value }));
   }
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    console.log("submit:", form);
-    
+
+    const cartItems = Object.entries(items).map(([id, quantity]) => ({
+      food_id: Number(id),
+      quantity,
+    }));
+
+    if (cartItems.length === 0) {
+      setErrorKey((prev) => prev + 1);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      await createOrder({
+        customer_name: form.customer_name,
+        customer_phone: form.customer_phone,
+        address: form.address,
+        items: cartItems,
+      });
+
+      toast.success("سفارش با موفقیت ثبت شد.");
+      clear();
+      router.push("/")
+      setForm(initialForm);
+    } catch {
+      setErrorKey((prev) => prev + 1);
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -35,10 +74,15 @@ export default function CustomerForm() {
       onSubmit={handleSubmit}
       className="mt-4 flex flex-col gap-4 rounded-2xl border border-primary/15 bg-white p-4 shadow-sm"
     >
+      {errorKey > 0 && <OrderError key={errorKey} />}
+
       <h2 className="text-base font-bold text-primary">اطلاعات مشتری</h2>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="customer_name" className="text-sm font-medium text-third">
+        <label
+          htmlFor="customer_name"
+          className="text-sm font-medium text-third"
+        >
           نام مشتری
         </label>
         <input
@@ -55,7 +99,10 @@ export default function CustomerForm() {
       </div>
 
       <div className="flex flex-col gap-1.5">
-        <label htmlFor="customer_phone" className="text-sm font-medium text-third">
+        <label
+          htmlFor="customer_phone"
+          className="text-sm font-medium text-third"
+        >
           شماره تماس
         </label>
         <input
@@ -92,9 +139,10 @@ export default function CustomerForm() {
 
       <button
         type="submit"
-        className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90 cursor-pointer"
+        disabled={isSubmitting}
+        className="rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition-opacity hover:opacity-90 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
       >
-        ثبت سفارش
+        {isSubmitting ? "در حال ثبت سفارش..." : "ثبت سفارش"}
       </button>
     </form>
   );
