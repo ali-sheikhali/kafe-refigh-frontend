@@ -97,9 +97,10 @@ export default function CartContent({ products }: Props) {
                 </span>
                 <button
                   type="button"
-                  onClick={() => increment(product.id)}
+                  onClick={() => increment(product.id, product.quantity)}
+                  disabled={product.quantity <= 0 || count >= product.quantity}
                   aria-label="افزایش تعداد"
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1 text-primary transition-colors hover:bg-primary hover:text-white cursor-pointer"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1 text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary cursor-pointer"
                 >
                   +
                 </button>

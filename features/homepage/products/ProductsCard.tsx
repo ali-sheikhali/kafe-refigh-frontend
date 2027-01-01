@@ -21,21 +21,38 @@ export default function ProductsCard({ product }: Props) {
       ? product.image_url
       : placeholderImage;
 
-  return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-primary/15 bg-white shadow-sm">
+  const isOutOfStock = product.quantity <= 0;
+  const isMaxReached = count >= product.quantity;
 
+  return (
+    <article
+      className={`flex h-full flex-col overflow-hidden rounded-2xl border shadow-sm ${
+        isOutOfStock
+          ? "border-gray-300 bg-gray-100"
+          : "border-primary/15 bg-white"
+      }`}
+    >
       {/* ------------------------------ product image -----------------------------  */}
-      <div className="relative h-44 w-full bg-primary/5">
+      <div
+        className={`relative h-44 w-full ${
+          isOutOfStock ? "bg-gray-200" : "bg-primary/5"
+        }`}
+      >
         <Image
           src={imageSrc}
           alt={imageSrc === placeholderImage ? "" : product.product_name}
           fill
           unoptimized
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-          className="object-cover"
+          className={`object-cover ${isOutOfStock ? "grayscale opacity-60" : ""}`}
           onError={() => setFailedSrc(product.image_url)}
         />
-        {!product.is_active && (
+        {isOutOfStock && (
+          <span className="absolute top-2 right-2 rounded-full bg-gray-600 px-2.5 py-1 text-xs text-white">
+            ناموجود
+          </span>
+        )}
+        {!isOutOfStock && !product.is_active && (
           <span className="absolute top-2 right-2 rounded-full bg-red-600 px-2.5 py-1 text-xs text-white">
             غیرفعال
           </span>
@@ -43,37 +60,52 @@ export default function ProductsCard({ product }: Props) {
       </div>
 
       <div className="flex flex-1 flex-col gap-2 p-4">
-        <h3 className="text-base font-bold text-third">{product.product_name}</h3>
+        <h3
+          className={`text-base font-bold ${
+            isOutOfStock ? "text-gray-500" : "text-third"
+          }`}
+        >
+          {product.product_name}
+        </h3>
         {product.product_description && (
           <p className="line-clamp-2 text-sm text-gray-600">
             {product.product_description}
           </p>
         )}
-            {/* ------------------------------ product desc -----------------------------  */}
+        {/* ------------------------------ product desc -----------------------------  */}
         <div className="mt-auto flex items-center justify-between pt-2">
-          <span className="font-bold text-secondary">
+          <span
+            className={`font-bold ${
+              isOutOfStock ? "text-gray-400" : "text-secondary"
+            }`}
+          >
             {product.price.toLocaleString("fa-IR")} تومان
           </span>
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => decrement(product.id)}
-              disabled={count <= 0}
+              disabled={isOutOfStock || count <= 0}
               aria-label="کاهش تعداد"
               className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1.5
                text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary cursor-pointer"
             >
               −
             </button>
-            <span className="min-w-5 text-center text-sm font-medium text-primary">
+            <span
+              className={`min-w-5 text-center text-sm font-medium ${
+                isOutOfStock ? "text-gray-400" : "text-primary"
+              }`}
+            >
               {count.toLocaleString("fa-IR")}
             </span>
             <button
               type="button"
-              onClick={() => increment(product.id)}
+              onClick={() => increment(product.id, product.quantity)}
+              disabled={isOutOfStock || isMaxReached}
               aria-label="افزایش تعداد"
               className="flex h-7 w-7 items-center justify-center rounded-full border border-primary/20 pt-1
-               text-primary transition-colors hover:bg-primary hover:text-white cursor-pointer"
+               text-primary transition-colors hover:bg-primary hover:text-white disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-primary cursor-pointer"
             >
               +
             </button>

@@ -8,7 +8,7 @@ const CART_TTL_MS = 3 * 60 * 60 * 1000; // 3 hours
 type CartState = {
   items: Record<number, number>;
   expiresAt: number | null;
-  increment: (productId: number) => void;
+  increment: (productId: number, maxQuantity?: number) => void;
   decrement: (productId: number) => void;
   remove: (productId: number) => void;
   clear: () => void;
@@ -43,7 +43,6 @@ function scheduleExpiry(expiresAt: number | null) {
 
   expiryTimer = setTimeout(() => {
     expiryTimer = null;
-    console.log("[cart] expired after 3 hours", {});
     useCartStore.setState({ items: {}, expiresAt: null });
   }, delay);
 }
@@ -54,14 +53,19 @@ export const useCartStore = create<CartState>()(
       items: {},
       expiresAt: null,
 
-      increment: (productId) =>
+      increment: (productId, maxQuantity) =>
         set((state) => {
           const baseItems = isExpired(state.expiresAt) ? {} : state.items;
+          const current = baseItems[productId] ?? 0;
+
+          if (maxQuantity !== undefined && current >= maxQuantity) {
+            return {};
+          }
+
           const items = {
             ...baseItems,
-            [productId]: (baseItems[productId] ?? 0) + 1,
+            [productId]: current + 1,
           };
-          console.log("[cart] increment", productId, items);
           return { items, expiresAt: nextExpiry(items) };
         }),
 
@@ -72,7 +76,6 @@ export const useCartStore = create<CartState>()(
 
           if (current <= 1) {
             const { [productId]: _removed, ...items } = baseItems;
-            console.log("[cart] decrement", productId, items);
             return { items, expiresAt: nextExpiry(items) };
           }
 
@@ -80,19 +83,16 @@ export const useCartStore = create<CartState>()(
             ...baseItems,
             [productId]: current - 1,
           };
-          console.log("[cart] decrement", productId, items);
           return { items, expiresAt: nextExpiry(items) };
         }),
 
       remove: (productId) =>
         set((state) => {
           const { [productId]: _removed, ...items } = state.items;
-          console.log("[cart] remove", productId, items);
           return { items, expiresAt: nextExpiry(items) };
         }),
 
       clear: () => {
-        console.log("[cart] clear", {});
         return set({ items: {}, expiresAt: null });
       },
     }),
