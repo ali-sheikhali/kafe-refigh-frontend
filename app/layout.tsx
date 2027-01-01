@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import NavBar from "@/components/layout/Navbar";
 import ToastProvider from "@/components/ToastProvider";
+import CartProvider from "@/components/CartProvider";
 import Footer from "@/features/footer/Footer";
 
 const iranyekan = localFont({
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <div className="flex-1">{children}</div>
         <Footer />
         <ToastProvider />
+        <CartProvider />
       </body>
     </html>
   );
