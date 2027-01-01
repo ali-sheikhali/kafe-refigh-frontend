@@ -5,6 +5,7 @@ import Link from "next/link";
 import placeholderImage from "@/public/image/placeHolder.png";
 import { useCartStore } from "@/store/cartStore";
 import { Product } from "@/features/homepage/products/types";
+import CustomerForm from "./CustomerForm";
 
 type Props = {
   products: Product[];
@@ -130,6 +131,9 @@ export default function CartContent({ products }: Props) {
           خالی کردن سبد
         </button>
       </div>
+
+      {/* ------------------------------ customer form ----------------------------- */}
+      <CustomerForm />
     </section>
   );
 }
