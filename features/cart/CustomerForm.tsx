@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { useCartStore } from "@/store/cartStore";
 import { createOrder } from "./createOrder";
-import OrderError from "./OrderError";
 
 export type CustomerInfo = {
   customer_name: string;
@@ -23,7 +22,6 @@ export default function CustomerForm() {
   const router = useRouter();
   const [form, setForm] = useState<CustomerInfo>(initialForm);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [errorKey, setErrorKey] = useState(0);
 
   const items = useCartStore((state) => state.items);
   const clear = useCartStore((state) => state.clear);
@@ -44,7 +42,7 @@ export default function CustomerForm() {
     }));
 
     if (cartItems.length === 0) {
-      setErrorKey((prev) => prev + 1);
+      toast.error("سبد خرید شما خالی است.");
       return;
     }
 
@@ -63,7 +61,7 @@ export default function CustomerForm() {
       router.push("/")
       setForm(initialForm);
     } catch {
-      setErrorKey((prev) => prev + 1);
+      // Error toast is already shown inside createOrder
     } finally {
       setIsSubmitting(false);
     }
@@ -74,8 +72,6 @@ export default function CustomerForm() {
       onSubmit={handleSubmit}
       className="mt-4 flex flex-col gap-4 rounded-2xl border border-primary/15 bg-white p-4 shadow-sm"
     >
-      {errorKey > 0 && <OrderError key={errorKey} />}
-
       <h2 className="text-base font-bold text-primary">اطلاعات مشتری</h2>
 
       <div className="flex flex-col gap-1.5">

@@ -1,15 +1,18 @@
 import { apiRequest } from "@/lib/api";
 import { Category } from "./types";
+import { ApiError } from "@/lib/api/ApiError";
+import toast from "react-hot-toast";
 
 export async function getCategories(): Promise<Category[]> {
   try {
     return await apiRequest<Category[]>("/categories/");
   } catch (error) {
-    if (error instanceof Error) {
-      console.error("Failed to fetch categories:", error.message);
+    if (error instanceof ApiError) {
+      toast.error(error.message);
     } else {
-      console.error("An unexpected error occurred:", error);
+      toast.error("ارتباط با سرور برقرار نشد.");
+      console.error(error);
     }
-    throw error
-  }
+    throw error;
+}
 }

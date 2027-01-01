@@ -1,6 +1,5 @@
 import { getCategories } from "@/features/homepage/categories/getCategories";
 import { Category } from "@/features/homepage/categories/types";
-import ProductsError from "./ProductsError";
 import ProductsList from "./ProductsList";
 import { getProducts } from "./getProducts";
 import { Product } from "./types";
@@ -14,7 +13,7 @@ export default async function Products() {
     result = null;
   }
 
-  if (result === null) return <ProductsError />;
+  if (result === null) return null;
 
   const [categories, products] = result;
 
