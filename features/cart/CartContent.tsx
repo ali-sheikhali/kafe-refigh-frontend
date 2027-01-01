@@ -77,6 +77,9 @@ export default function CartContent({ products }: Props) {
                 <span className="text-xs font-bold text-secondary">
                   {product.price.toLocaleString("fa-IR")} تومان
                 </span>
+                <span className="text-xs font-semibold text-primary">
+                  جمع: {(product.price * count).toLocaleString("fa-IR")} تومان
+                </span>
               </div>
 
               <div className="flex items-center gap-2">
